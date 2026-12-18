@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 
-const API_BASE = "/api/v1";
+const API_BASE = import.meta.env.PROD
+  ? "https://nobroker-z6k0.onrender.com/api/v1"
+  : "/api/v1";
 const propertyImages = [
   "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=82",
   "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=82",
@@ -26,7 +28,11 @@ async function apiRequest(path, { token, ...options } = {}) {
     headers.set("Authorization", `Bearer ${token}`);
   }
 
-  const response = await fetch(`${API_BASE}${path}`, { ...options, headers });
+  const response = await fetch(`${API_BASE}${path}`, {
+    ...options,
+    headers,
+    credentials: "include",
+  });
   let payload;
   try {
     payload = await response.json();

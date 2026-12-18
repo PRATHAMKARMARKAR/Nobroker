@@ -60,11 +60,16 @@ only after sign-in. Admin access remains separate from renter accounts. Refresh
 token signing requires `REFRESH_TOKEN_SECRET`; access and refresh token expiry
 use `ACCESS_TOKEN_EXPIRY` and `REFRESH_TOKEN_EXPIRY`.
 
+For deployment, set `CORS_ORIGIN` on Render to a comma-separated allowlist of
+frontend origins, including `https://nobroker-weld.vercel.app` and any local
+development origin you use. Re-deploy the backend after changing it.
+
 ## Frontend
 
 The React/Vite app lives in `client/`. Start the API from `server/` with
 `npm run dev`, then start the frontend from `client/` with `npm run dev`.
 Vite reads the backend port from `server/.env`; set `API_PORT` or
-`API_PROXY_TARGET` in the environment to override it. To serve the built
-frontend from Express, run `npm run build` in `client/` first; Express serves
-the generated `client/dist` directory.
+`API_PROXY_TARGET` in the environment to override it. Production builds point
+to `https://nobroker-z6k0.onrender.com/api/v1`.
+To serve the built frontend from Express, run `npm run build` in `client/`
+first; Express serves the generated `client/dist` directory.
