@@ -3,7 +3,7 @@ import jwt from "jsonwebtoken";
 import { timingSafeEqual } from "node:crypto";
 import { Admin } from "../models/admin.models.js";
 import { ApiError } from "../utils/ApiError.js";
-import { asyncHandler } from "../utils/AsyncHandler.js";
+import { asyncHandler } from "../utils/asyncHandler.js";
 
 const passwordIsValid = (password) =>
     typeof password === "string" && password.length >= 8 && Buffer.byteLength(password, "utf8") <= 72;
