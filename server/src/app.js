@@ -6,14 +6,17 @@ import { ApiError } from "./utils/ApiError.js"
 
 const app = express()
 
-const allowedOrigins = (process.env.CORS_ORIGIN || "")
+const allowedOrigins = new Set([
+    "https://nobroker-weld.vercel.app",
+    ...(process.env.CORS_ORIGIN || "")
     .split(",")
     .map((origin) => origin.trim())
-    .filter(Boolean);
+    .filter(Boolean),
+]);
 
 app.use(cors({
     origin: (origin, callback) => {
-        if (!origin || allowedOrigins.includes(origin)) {
+        if (!origin || allowedOrigins.has(origin)) {
             return callback(null, true);
         }
         return callback(new Error("Origin is not allowed by CORS"));
